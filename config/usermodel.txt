@@ -1,0 +1,22 @@
+usermodel
+fullname -String
+email -String
+password-String
+cart -Array
+isadmin - boolean
+orders- Array
+contact- number
+picture-db
+
+
+product 
+image 
+name
+price
+discount
+bg-color
+planel color
+text-color
+
+
+
