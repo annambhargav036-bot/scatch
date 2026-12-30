@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+<%- include('partials/navbar') %>
+<main class="container py-4">
+<% const title = { login: "Login", register: "Create account", owner: "Owner login" }[mode]; %>
+<div class="narrow mx-auto">
+  <h2><%= title %></h2>
+  <form data-api="<%= mode === 'owner' ? '/owners/login' : '/users/' + mode %>" data-next="<%= mode === 'owner' ? '/owner' : '/shop' %>">
+    <% if (mode === "register") { %>
+      <input class="form-control mb-2" name="fullname" placeholder="Full name" required>
+    <% } %>
+    <input class="form-control mb-2" type="email" name="email" placeholder="Email" autocomplete="email" required>
+    <input class="form-control mb-2" type="password" name="password" placeholder="Password" <%- mode === "register" ? 'minlength="6"' : "" %> required>
+    <button class="btn btn-dark w-100"><%= title %></button>
+  </form>
+</div>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<form class="row g-2 mt-1" enctype="multipart/form-data" data-api="<%= p ? '/products/' + p._id : '/products/create' %>" data-method="<%= p ? 'PUT' : 'POST' %>">
+  <% [["name","Name","text"],["price","Price (₹)","number"],["discount","Discount (₹ off)","number"],["stock","Stock","number"],["category","Category","text"],["brand","Brand","text"]].forEach(([key,label,type]) => { %>
+    <label class="col-6 col-md-2 small"><%= label %>
+      <input class="form-control" type="<%= type %>" name="<%= key %>" value="<%= p ? p[key] : (type === 'number' && key !== 'price' ? 0 : '') %>" <%- type === "number" ? 'min="0" step="any"' : "" %> <%= key === "name" || key === "price" ? "required" : "" %>>
+    </label>
+  <% }) %>
+  <% [["bgcolor","Card colour","#ffffff"],["panelcolor","Panel colour","#ffffff"],["textcolor","Text colour","#000000"]].forEach(([key,label,fallback]) => { %>
+    <label class="col-4 col-md-2 small"><%= label %><input class="form-control form-control-color w-100" type="color" name="<%= key %>" value="<%= p ? p[key] : fallback %>"></label>
+  <% }) %>
+  <label class="col-md-6 small">Image<input class="form-control" type="file" name="image" accept="image/jpeg,image/png,image/webp" <%= p ? "" : "required" %>></label>
+  <label class="col-12 small">Description<textarea class="form-control" name="description"><%= p ? p.description : "" %></textarea></label>
+  <div class="col-12"><button class="btn btn-dark btn-sm"><%= p ? "Save changes" : "Add product" %></button></div>
+</form>

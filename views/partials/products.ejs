@@ -1,0 +1,14 @@
+<% products.forEach(product => { %>
+  <div class="col-6 col-md-3 mb-4">
+    <div class="card h-100 shadow-sm" style="background-color: <%= product.bgcolor %>">
+      <img src="<%= imageUrl(product.image) %>" class="card-img-top product-img p-2" alt="<%= product.name %>">
+      <div class="card-body" style="background-color: <%= product.panelcolor %>; color: <%= product.textcolor %>">
+        <h5><%= product.name %></h5>
+        <p>₹<%= finalPrice(product) %>
+          <% if (product.discount) { %><s class="opacity-50">₹<%= product.price %></s><% } %></p>
+        <a href="/product/<%= product._id %>" class="btn btn-dark w-100">View</a>
+      </div>
+    </div>
+  </div>
+<% }) %>
+<% if (!products.length) { %><p class="text-muted">No products yet.</p><% } %>

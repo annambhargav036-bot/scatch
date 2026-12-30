@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+<%- include('partials/navbar') %>
+<main class="container py-4">
+<h2>Owner dashboard</h2>
+<p>Users: <b><%= users %></b> · Products: <b><%= products.length %></b> · Orders: <b><%= orders.length %></b> · Delivered revenue: <b>₹<%= revenue %></b></p>
+
+<h4>Add product</h4>
+<%- include('partials/productForm', { p: null }) %>
+
+<h4 class="mt-4">Products</h4>
+<% products.forEach(p => { %>
+  <details class="border-bottom py-2">
+    <summary><%= p.name %> · ₹<%= p.price %> · stock <%= p.stock %></summary>
+    <%- include('partials/productForm', { p }) %>
+    <button class="btn btn-sm btn-outline-danger mt-2" data-api="/products/<%= p._id %>" data-method="DELETE" data-confirm="Delete this product?">Delete product</button>
+  </details>
+<% }) %>
+
+<h4 class="mt-4">Orders</h4>
+<% orders.forEach(o => { %>
+  <div class="border-bottom py-2">
+    <b><%= o.user ? o.user.fullname : "Deleted user" %></b> · ₹<%= o.totalAmount %> ·
+    <%= o.items.map(i => (i.product ? i.product.name : "Removed") + " × " + i.quantity).join(", ") %>
+    <form class="d-flex gap-2 mt-1" data-api="/orders/status/<%= o._id %>" data-method="PATCH">
+      <select class="form-select form-select-sm w-auto" name="status" aria-label="Status">
+        <% statuses.forEach(s => { %><option <%= s === o.status ? "selected" : "" %>><%= s %></option><% }) %>
+      </select>
+      <button class="btn btn-sm btn-dark">Update</button>
+    </form>
+  </div>
+<% }) %>
+<% if (!orders.length) { %><p>No orders yet.</p><% } %>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

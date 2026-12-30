@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+<%- include('partials/navbar') %>
+<main class="container py-4">
+<div class="row g-4">
+  <div class="col-md-5"><img src="<%= imageUrl(product.image) %>" class="product-img rounded border" alt="<%= product.name %>"></div>
+  <div class="col-md-7">
+    <h2><%= product.name %></h2>
+    <p class="text-muted"><%= [product.brand, product.category].filter(Boolean).join(" · ") %></p>
+    <h4>₹<%= finalPrice(product) %> <% if (product.discount) { %><s class="text-muted fs-6">₹<%= product.price %></s><% } %></h4>
+    <p>★ <%= (product.averageRating || 0).toFixed(1) %> (<%= product.numReviews %> reviews)</p>
+    <p><%= product.description %></p>
+    <p><%= product.stock > 0 ? product.stock + " in stock" : "Out of stock" %></p>
+    <% if (user) { %>
+      <button class="btn btn-dark" data-api="/cart/add/<%= product._id %>" data-message="Added to cart" <%= product.stock > 0 ? "" : "disabled" %>>Add to cart</button>
+      <button class="btn btn-outline-dark" data-api="/wishlist/add/<%= product._id %>" data-message="Added to wishlist">Add to wishlist</button>
+    <% } else if (!owner) { %>
+      <a class="btn btn-dark" href="/login">Login to buy</a>
+    <% } %>
+  </div>
+</div>
+
+<h4 class="mt-5">Reviews</h4>
+<% if (user && !reviews.some(r => r.user && String(r.user._id) === user.userid)) { %>
+  <form class="mb-3" data-api="/reviews/<%= product._id %>">
+    <select class="form-select mb-2 w-auto" name="rating" aria-label="Rating">
+      <% [5,4,3,2,1].forEach(n => { %><option value="<%= n %>"><%= n %> ★</option><% }) %>
+    </select>
+    <textarea class="form-control mb-2" name="comment" placeholder="Your review" required></textarea>
+    <button class="btn btn-dark">Post review</button>
+  </form>
+<% } %>
+<% reviews.forEach(r => { %>
+  <div class="border-bottom py-2">
+    <strong><%= r.user ? r.user.fullname : "User" %></strong> · <%= r.rating %> ★
+    <p class="mb-1"><%= r.comment %></p>
+    <% if (user && r.user && String(r.user._id) === user.userid) { %>
+      <button class="btn btn-sm btn-link text-danger p-0" data-api="/reviews/<%= r._id %>" data-method="DELETE" data-confirm="Delete your review?">Delete</button>
+    <% } %>
+  </div>
+<% }) %>
+<% if (!reviews.length) { %><p class="text-muted">No reviews yet.</p><% } %>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

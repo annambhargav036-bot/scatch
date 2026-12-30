@@ -1,0 +1,5 @@
+body { min-height: 100vh; display: flex; flex-direction: column; }
+footer { margin-top: auto !important; }
+.product-img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.thumb { width: 64px; height: 64px; object-fit: contain; }
+.narrow { max-width: 420px; }

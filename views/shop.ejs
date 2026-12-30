@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+<%- include('partials/navbar') %>
+<main class="container py-4">
+<h2>Shop</h2>
+<form class="row g-2 mb-4" method="get" action="/shop">
+  <div class="col-md-6"><input class="form-control" name="q" value="<%= q %>" placeholder="Search products" aria-label="Search"></div>
+  <div class="col-md-4">
+    <select class="form-select" name="category" aria-label="Category">
+      <option value="">All categories</option>
+      <% categories.forEach(c => { %><option value="<%= c %>" <%= c === category ? "selected" : "" %>><%= c %></option><% }) %>
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-dark w-100">Search</button></div>
+</form>
+<div class="row"><%- include('partials/products', { products }) %></div>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

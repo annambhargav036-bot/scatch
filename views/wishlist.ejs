@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+<%- include('partials/navbar') %>
+<main class="container py-4">
+<h2>Wishlist</h2>
+<% products.forEach(product => { %>
+  <div class="d-flex align-items-center gap-3 border-bottom py-2">
+    <img src="<%= imageUrl(product.image) %>" class="thumb" alt="">
+    <a class="flex-grow-1" href="/product/<%= product._id %>"><%= product.name %></a>
+    <span>₹<%= finalPrice(product) %></span>
+    <button class="btn btn-sm btn-outline-danger" data-api="/wishlist/remove/<%= product._id %>" data-method="DELETE">Remove</button>
+  </div>
+<% }) %>
+<% if (!products.length) { %><p>Nothing saved yet. <a href="/shop">Browse products</a></p><% } %>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

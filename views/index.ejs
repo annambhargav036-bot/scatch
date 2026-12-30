@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html>
+
+<%- include('partials/head') %>
+
+<body>
+
+<%- include('partials/navbar') %>
+
+<section class="container py-5 text-center">
+
+<h1 class="display-3 fw-bold">Wear Your Confidence</h1>
+
+<p class="lead">Discover premium clothing designed for every style.</p>
+
+<a href="/shop" class="btn btn-dark btn-lg">Shop Now</a>
+
+</section>
+
+<section class="container mt-5">
+
+<h2 class="mb-4">
+
+Featured Products
+
+</h2>
+
+<div class="row">
+
+<%- include("partials/products", { products }) %>
+
+</div>
+
+</section>
+
+<%- include('partials/footer') %>
+
+</body>
+
+</html>

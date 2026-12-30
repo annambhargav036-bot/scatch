@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+<%- include('partials/navbar') %>
+<main class="container py-4">
+<h2><%= account.fullname %></h2>
+<p class="text-muted"><%= account.email %></p>
+<h4>Your orders</h4>
+<% orders.forEach(order => { %>
+  <div class="card mb-3"><div class="card-body">
+    <strong><%= order.createdAt.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" }) %></strong>
+    <span class="badge bg-secondary"><%= order.status %></span>
+    <ul class="mb-1">
+      <% order.items.forEach(i => { %><li><%= i.product ? i.product.name : "Removed product" %> × <%= i.quantity %></li><% }) %>
+    </ul>
+    Total: ₹<%= order.totalAmount %>
+  </div></div>
+<% }) %>
+<% if (!orders.length) { %><p>No orders yet.</p><% } %>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>
