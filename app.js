@@ -10,6 +10,7 @@ const path = require("path");
 const express = require("express");
 const cookieParser = require("cookie-parser");
 
+const cors = require("cors");
 if (!process.env.JWT_SECRET) {
     console.error("Set JWT_SECRET in your .env file (see .env.example)");
     process.exit(1);
@@ -22,6 +23,11 @@ const { finalPrice } = require("./utils/money");
 
 const app = express();
 const port = process.env.PORT || 3000;
+
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
